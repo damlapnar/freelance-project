@@ -1,13 +1,13 @@
-name: GrubHub Menü Sync
+name: GrubHub Menu Sync
 
 on:
   schedule:
-    # Her Pazartesi 15:00 UTC = 11:00 ET (yazın) / 10:00 ET (kışın).
-    # Eski saat 08:00 UTC = 04:00 ET idi: dükkân 8:00–20:00 açık olduğu için
-    # scrape her hafta kapalı bir GrubHub sayfasında çalışıyordu ve GrubHub
-    # kapalı listelemede menüyü hiç render etmiyor.
+    # Every Monday 15:00 UTC = 11:00 ET (summer) / 10:00 ET (winter).
+    # The old time was 08:00 UTC = 04:00 ET: the shop is open 8:00-20:00, so the
+    # scrape ran against a closed GrubHub listing every week, and GrubHub does
+    # not render the menu for a closed listing.
     - cron: '0 15 * * 1'
-  workflow_dispatch:       # Manuel tetikleme butonu
+  workflow_dispatch:       # Manual trigger button
 
 jobs:
   sync:
@@ -18,45 +18,45 @@ jobs:
       changed: ${{ steps.commit.outputs.changed }}
 
     steps:
-      - name: Repo'yu indir
+      - name: Check out repo
         uses: actions/checkout@v4
 
-      - name: Node.js kur
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: 'npm'
           cache-dependency-path: scripts/package.json
 
-      - name: Bagımlılıkları yükle
+      - name: Install dependencies
         working-directory: scripts
         run: npm install
 
-      - name: Playwright sistem bagımlılıkları
+      - name: Playwright system dependencies
         working-directory: scripts
         run: npx playwright install-deps chromium
 
-      - name: GrubHub menüsünü çek
+      - name: Fetch GrubHub menu
         working-directory: scripts
         run: node scrape-grubhub.js
         env:
           CI: 'true'
 
-      - name: products.html'i güncelle
+      - name: Update products.html
         working-directory: scripts
         run: node inject-menu.js
 
-      - name: Değişiklik varsa commit et ve push yap
+      - name: Commit and push if changed
         id: commit
         run: |
           git config user.name "Menu Bot"
           git config user.email "noreply@derapastryhouse.com"
           git add products.html scripts/menu.json
           if git diff --staged --quiet; then
-            echo "Değişiklik yok, skip."
+            echo "No changes, skipping."
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            git commit -m "Auto: GrubHub menüsü güncellendi ($(date -u '+%Y-%m-%d'))"
+            git commit -m "Auto: GrubHub menu updated ($(date -u '+%Y-%m-%d'))"
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
