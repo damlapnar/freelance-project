@@ -1,6 +1,6 @@
 {
   "scraped_at": "2026-08-24T08:40:59.631Z",
-  "total": 80,
+  "total": 76,
   "categories": {
     "BEST SELLERS": [
       {
@@ -364,18 +364,6 @@
         "desc": "Starting at $55. Pricing varies based on size, flavor, and decoration. Custom baby shower cakes are available for in-store or phone ordering only. A sweet and elegant baby shower cake available in pink, blue, beige, cream, or any neutral color palette. Choose from soft cloud-style piping, simple fondant accents, or modern minimalist designs. Perfect for celebrating the arrival of your little one.",
         "price": "$55.00",
         "img": ""
-      },
-      {
-        "name": "Pistachio Baklava (4 pcs)",
-        "desc": "Layered pastry with finely chopped pistachios and sweet syrup, served as four pieces",
-        "price": "$9.50",
-        "img": "https://media-cdn.grubhub.com/image/upload/d_search:browse-images:default.jpg/w_600,q_auto:best,f_auto,c_fill,h_600/z1w9avapv1kcmuv2qkt3"
-      },
-      {
-        "name": "Walnut Baklava (4 pcs)",
-        "desc": "Layers of phyllo dough, honey, and walnuts. Four pieces per serving.",
-        "price": "$9.50",
-        "img": "https://media-cdn.grubhub.com/image/upload/d_search:browse-images:default.jpg/w_600,q_auto:best,f_auto,c_fill,h_600/pxofrtrpj3jz7vtwlan1"
       }
     ],
     "CUPCAKES": [
@@ -418,20 +406,6 @@
         "desc": "Starting at $55. Pricing varies based on size, color theme, and decoration. Graduation cakes are available for in-store or phone ordering only. A celebratory graduation cake customizable with school colors, graduation year, and simple toppers. Available in any flavor. Perfect for class parties, ceremonies, and family celebrations.",
         "price": "$55.00",
         "img": "https://media-cdn.grubhub.com/image/upload/d_search:browse-images:default.jpg/w_600,q_auto:best,f_auto,c_fill,h_600/akdcvdfppuy4nwfaznpu"
-      }
-    ],
-    "BAKLAVA": [
-      {
-        "name": "Cold Pistachio Baklava (Soğuk Baklava) (4pcs)",
-        "desc": "Chilled pistachio baklava topped with light chocolate dusting and cold milk syrup.",
-        "price": "$9.50",
-        "img": "https://media-cdn.grubhub.com/image/upload/d_search:browse-images:default.jpg/w_600,q_auto:best,f_auto,c_fill,h_600/pu8epirxl02tavrqvqzz"
-      },
-      {
-        "name": "Carrot Slice Baklava (Havuç Dilim)",
-        "desc": "Premium pistachio-filled baklava prepared in the traditional “carrot slice” style. Ultra-thin phyllo layers, clarified butter, and a rich pistachio center create a crisp, delicate, and elegant dessert. A classic specialty for baklava lovers.",
-        "price": "$7.95",
-        "img": "https://media-cdn.grubhub.com/image/upload/d_search:browse-images:default.jpg/w_600,q_auto:best,f_auto,c_fill,h_600/zf64kdvdy0f50q7ebapo"
       }
     ],
     "DEALS": [

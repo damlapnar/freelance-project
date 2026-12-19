@@ -14,7 +14,6 @@ const CORRECT_ORDER = [
   'CUPCAKES',
   'COOKIES',
   'SPECIAL DAY ORDERS',
-  'BAKLAVA',
   'DEALS',
   'WEDDING ORDERS',
   'CUSTOM ORDERS',
@@ -36,7 +35,6 @@ const CATEGORY_ICONS = {
   'CUPCAKES': '🧁',
   'COOKIES': '🍪',
   'SPECIAL DAY ORDERS': '🎉',
-  'BAKLAVA': '🌙',
   'DEALS': '🏷️',
   'WEDDING ORDERS': '💍',
   'CUSTOM ORDERS': '✨',
@@ -66,7 +64,6 @@ function correctCategory(name) {
   if (/brownie|trilece|mozaik|fraise|biscoff/.test(n)) return 'CAKES (SLICE & WHOLE)';
   if (/coke|sprite|\bwater\b|turkish tea|turkish coffee|hot chocolate|dr pepper|canary dry|iced latte|cafe latte|americano|mountain dew|cappuc/.test(n)) return 'BEVERAGES';
   if (/\bcookies?\b/.test(n)) return 'COOKIES';
-  if (/baklava|carrot slice|cold pist/.test(n)) return 'BAKLAVA';
   if (/fruit basket|stuffed dates|filled dates|custom gift/.test(n)) return 'CUSTOM ORDERS';
   if (/pumpkin/.test(n)) return 'SEASONAL SPECIALS';
   if (/bundt/.test(n)) return 'MINI COLLECTIONS';
@@ -80,6 +77,8 @@ function correctCategory(name) {
 const allItems = {};
 Object.values(menuData.categories).forEach(catItems => {
   catItems.forEach(item => {
+    // Exclude unavailable items even when the upstream menu refreshes.
+    if (/baklava|havuç dilim|cold pistachio|carrot slice/i.test(item.name)) return;
     const key = normalizeName(item.name).replace(/\s+/g, ' ').trim();
     if (!key) return;
     if (!allItems[key]) allItems[key] = item;
