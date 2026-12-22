@@ -240,3 +240,17 @@ body .menu-category h2:focus-visible{outline:none;text-decoration:underline;text
  body .toc{gap:2px}
 }
 @media(min-width:741px) and (max-width:960px){body .page-switcher a{padding-inline:10px}}
+
+body .imported .contact-channels{grid-template-columns:minmax(0,1fr)}
+body .imported :is(.contact-wrap,.contact-info-box,.contact-channels,.cc-card,.cc-content,.custom-order-strip-inner,.custom-order-strip-inner>div){min-width:0;max-width:100%;box-sizing:border-box}
+body .imported .cc-value{overflow-wrap:anywhere;white-space:normal}
+body .imported .custom-order-strip-btn{white-space:normal;max-width:100%;box-sizing:border-box;text-align:center;line-height:1.4}
+@media(max-width:480px){
+ body .imported .contact-info-box{padding:18px 14px;margin-top:18px}
+ body .imported .contact-channels .cc-card{padding:14px 10px;gap:10px}
+ body .imported .cc-icon{font-size:18px;min-width:20px;width:22px}
+ body .imported .cc-arrow{display:none}
+ body .imported .custom-order-strip{padding:24px 15px}
+ body .imported .custom-order-strip-btn{padding:13px 12px;width:100%;font-size:16px}
+ body .imported .custom-order-strip-inner{gap:16px}
+}
