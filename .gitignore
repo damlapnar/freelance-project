@@ -1,6 +1,7 @@
-.DS_Store
-**/.DS_Store
-node_modules/
-tests/report/
-test-results/
-.claude/
+
+/node_modules/
+/.sites-runtime/
+/.wrangler/
+/.vinext/
+/.env*
+/.dev.vars*

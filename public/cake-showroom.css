@@ -1,0 +1,50 @@
+
+.cake-browse-bar{position:sticky;top:0;z-index:20;background:#fcf9f1;box-shadow:0 3px 10px #10292318}
+.cake-browse-bar .page-switcher{position:static}
+.cake-browse-bar .cake-category-tabs{display:flex;overflow-x:auto;gap:5px;justify-content:flex-start;padding:10px 4%;background:#e1e8dc;scrollbar-width:thin}
+.cake-category-tabs a{white-space:nowrap;display:block;padding:8px 13px;text-decoration:none;font-size:15px}
+.cake-category-tabs a[aria-current]{background:#173d33;color:#fff}
+.cake-wrap{width:min(1160px,91%);margin:28px auto 60px}
+.cake-intro{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:24px}
+.cake-intro h1{font-size:clamp(32px,4.6vw,58px);line-height:1.12}
+.cake-intro p{font-size:16px;margin:12px 0}
+.cake-intro .cta{flex-shrink:0}
+.cake-category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.cake-category-card{border:1px solid #bcc9b6;background:#fffdf7;text-decoration:none;display:flex;flex-direction:column}
+.cake-category-card>img,.cake-category-card>.cake-photo-pending{width:100%;aspect-ratio:4/5;object-fit:contain;height:auto;background:#e7ecdf}
+.cake-category-card>div:last-child:not(.cake-photo-pending){padding:18px}
+.cake-category-card h2{font-size:27px;line-height:1.15;margin-bottom:14px}
+.cake-category-card span:not(.cake-photo-pending span){font-size:15px}
+.cake-category-card:hover{border-color:#173d33;box-shadow:0 4px 15px #173d3314}
+.cake-photo-pending{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:25px;padding:24px;background:linear-gradient(135deg,#e7eddf,#d6e1d0);position:relative;isolation:isolate}
+.cake-photo-pending:before{content:'';position:absolute;inset:14px;border:1px solid #9cad95;z-index:-1}
+.cake-photo-pending>span{font:italic 34px/1.15 Maison,Georgia,serif;color:#173d33}
+.cake-photo-pending>small{font-size:12px;line-height:1.5;letter-spacing:1.1px;max-width:180px;margin:0}
+.cake-detail{scroll-margin-top:145px}
+.cake-detail-heading{display:flex;align-items:center;justify-content:space-between;gap:25px;margin:15px 0 25px}
+.cake-detail h2{font-size:clamp(32px,4vw,50px)}
+.cake-detail-heading p{margin:12px 0 0;max-width:65ch}
+.cake-detail-heading>.cta{flex-shrink:0}
+.cake-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cake-gallery>img,.cake-gallery>.cake-photo-pending{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;max-height:530px}
+.cake-brief{display:grid;grid-template-columns:1fr 1fr;gap:25px;padding:25px;background:#e1e8dc;margin-top:25px}
+.cake-brief h3{font-size:29px}
+.cake-brief p{font-size:16px}
+.cake-photo-note{font-size:14px;margin-top:30px}
+.cake-showroom [hidden]{display:none!important}
+@media(max-width:950px){.cake-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cake-intro{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){.cake-wrap{margin-top:20px}.cake-category-grid{gap:12px}.cake-category-card h2{font-size:23px}.cake-category-card>div:last-child:not(.cake-photo-pending){padding:13px}.cake-photo-pending{padding:20px}.cake-photo-pending>span{font-size:27px}.cake-photo-pending>small{font-size:11px}.cake-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.cake-detail-heading{align-items:flex-start;flex-direction:column}.cake-brief{grid-template-columns:1fr;padding:20px}.cake-browse-bar .cake-category-tabs{padding:7px 3%}}
+
+#cake-viewer{width:min(900px,94vw);max-height:94svh;border:1px solid #8f9f87;background:#fcf9f1;padding:16px}
+#cake-viewer::backdrop{background:#061c18bd}
+#cake-viewer button{display:block;margin:0 0 12px auto;padding:10px 18px;background:#173d33;color:#fff}
+#cake-viewer img{display:block;width:100%;max-height:78svh;object-fit:contain}
+.cake-gallery img{cursor:zoom-in}
+
+.cake-order-guide{padding:25px;background:#e1e8dc;margin:30px 0}
+.cake-order-guide h2{font-size:32px;margin-bottom:20px}
+.cake-order-guide details{padding:15px 0;border-top:1px solid #aebda5}
+.cake-order-guide summary{font-size:17px;cursor:pointer}
+.cake-order-guide p{font-size:16px;margin:14px 0}
+
+.cake-inspiration-note{font-size:14px;line-height:1.5;color:#36594b;margin:0 0 14px}

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://derapastryhouse.com/sitemap.xml
+

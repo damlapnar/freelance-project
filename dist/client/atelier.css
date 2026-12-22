@@ -1,0 +1,21 @@
+@font-face{font-family:Maison;src:url(PlayfairDisplay_400Regular.ttf);font-display:swap}
+@font-face{font-family:Maison;src:url(PlayfairDisplay_400Regular_Italic.ttf);font-style:italic;font-display:swap}
+h1,h2,h3,.logo{font-family:Maison,Georgia,serif}
+.index{background:#fbf8f0}.index .bar{display:none}.index header{position:absolute;inset:0 4% auto;padding:22px 0;z-index:5;color:#fffaf0;border-color:#fff6}.index .chip{color:#fffaf0;border:1px solid #f5dfb9;background:#173d3355}.index nav{font-size:14px}.index .drawer:not([hidden]){position:absolute;z-index:9;width:100%;top:88px}
+.landing{background:#102923;color:#fffaf0;isolation:isolate;position:relative;touch-action:pan-y pinch-zoom;display:grid;align-items:center;height:clamp(670px,86svh,930px);padding:110px 7% 80px}
+.scene{position:absolute;inset:0;display:flex;align-items:center;padding:75px 7% 45px;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .85s,visibility .85s}
+.scene.active{opacity:1;visibility:visible;z-index:1}.scene img,.scene:after{position:absolute;inset:0 0 0 auto;width:67%;height:100%;object-fit:cover;object-position:50% 51%;z-index:-2}.scene{isolation:isolate}.scene:after{content:'';width:100%;z-index:-1;background:linear-gradient(180deg,#111e1ba1,transparent 26%,transparent 69%,#081e198c),linear-gradient(90deg,#102923 33%,#102923da 40%,#10292300 76%)}
+.scene:nth-child(3) img{object-position:50% 59%}
+.scene h1,.scene h2{font-size:clamp(65px,7.7vw,126px);letter-spacing:-.045em;line-height:1.05;margin:0 0 35px}
+.scene i{color:#eed6af}.scene small{font-size:13px;letter-spacing:3px;margin-bottom:22px}.scene small:before{content:'';display:inline-block;width:36px;height:1px;vertical-align:middle;background:#e0c18c;margin-right:16px}
+.scene a{display:inline-block;text-decoration:none;text-transform:uppercase;font:14px Arial;letter-spacing:1.6px;padding:7px 0 10px;border-bottom:1px solid #e1c495}
+.toc{display:flex;position:absolute;bottom:38px;left:7%;gap:25px;z-index:3;align-items:center}
+.toc button{color:#fffcf4;text-shadow:0 1px 4px #0008;font:15px Georgia;padding:10px 0;border-bottom:1px solid transparent}
+.toc button[aria-pressed=true]{border-color:#efd4a5;color:#efd4a5}.toc button:last-child{font:14px Arial;min-width:36px}
+.booking{background:#e2e8dc;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:4%;padding:32px 7%;border-bottom:1px solid #bdc4b5}
+.booking label,.enquire label{display:grid;gap:6px;font-size:13px;text-transform:uppercase;letter-spacing:2px}
+.booking label:first-child{border-right:1px solid #aabaaa;padding-right:12%}
+.booking input,.booking select,.enquire input,.enquire select,.enquire textarea{min-width:0;width:100%;font:20px Georgia,serif;color:#173d33;background:transparent;border:0;padding:6px 0}
+.booking button{padding:20px}.enquire{max-width:670px;margin:40px auto 70px;padding:0 5%}.enquire input,.enquire textarea,.enquire select{font-size:17px;background:white;border:1px solid #aabaaa;padding:13px;margin-bottom:18px}.enquire textarea{resize:vertical}.enquire p{font-size:15px}.booking select,.enquire select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#173d33 50%),linear-gradient(135deg,#173d33 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:26px}
+@media(max-width:740px){.index header{padding:16px 0}.landing{height:clamp(510px,70svh,760px);padding:0}.scene{padding:0 6% 82px;align-items:flex-end}.scene img{width:100%;object-position:50% 39%}.scene:after{background:linear-gradient(#0b211cca,transparent 34%,#0c261f4f 48%,#0a211aed 91%,#0a211a)}.scene h1,.scene h2{font-size:clamp(48px,14vw,73px);margin-bottom:15px}.scene small{font-size:12px;letter-spacing:1.5px;margin-bottom:12px}.scene a{font-size:13px}.toc{left:4%;right:4%;bottom:16px;justify-content:space-between;gap:0}.toc button{font-size:14px}.toc button:last-child{min-width:25px}.booking{grid-template-columns:1fr 1fr;gap:16px;padding:21px 5%}.booking label{min-width:0;font-size:12px;letter-spacing:1px}.booking input,.booking select{font-size:16px;text-align:left}.booking button{grid-column:1/-1;padding:16px}.booking select{background-position:calc(100% - 10px) 50%,calc(100% - 4px) 50%;padding-right:16px}}
+@media(prefers-reduced-motion:reduce){.scene{transition:none}}

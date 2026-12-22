@@ -1,0 +1,49 @@
+{
+  "source_repository": "damlapnar/freelance-project",
+  "pages": {
+    "index.html": {
+      "original_bytes": 41952,
+      "destination": "index.html"
+    },
+    "about.html": {
+      "original_bytes": 12739,
+      "destination": "about.html"
+    },
+    "products.html": {
+      "original_bytes": 124974,
+      "destination": "products.html"
+    },
+    "gallery.html": {
+      "original_bytes": 18489,
+      "destination": "gallery.html"
+    },
+    "custom-order.html": {
+      "original_bytes": 18019,
+      "destination": "custom-order.html"
+    },
+    "contact.html": {
+      "original_bytes": 15914,
+      "destination": "contact.html"
+    },
+    "locations.html": {
+      "original_bytes": 11801,
+      "destination": "locations.html"
+    },
+    "policies.html": {
+      "original_bytes": 12375,
+      "destination": "policies.html"
+    }
+  },
+  "homepage_content_destination": "bakery.html",
+  "original_gallery_images": 18,
+  "original_product_cards": 75,
+  "notes": [
+    "Raw original source preserved in original-source.",
+    "Production repository and domain unchanged.",
+    "No customer test submissions sent.",
+    "GA4 enabled only on production hostname.",
+    "Original product prices retained; catering and new cake extras have separate quote flow.",
+    "Original homepage 24-hour notice conflicts with original order form 3-day date minimum. Preserved pending owner review.",
+    "Original pickup policy retained; new delivery requests remain subject to approval."
+  ]
+}

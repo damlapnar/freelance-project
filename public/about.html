@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Our Story | D’era House · Clifton, NJ</title><link rel="stylesheet" href="house.css"><link rel="stylesheet" href="atelier.css"><link rel="stylesheet" href="catalog.css"><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="simple-order.css"><style>@layer legacy {
+    .hero { position:relative; background:url('https://images.unsplash.com/photo-1488477181946-6428a0291777?w=1470&amp;auto=format&amp;fit=crop') center/cover no-repeat; min-height:320px; display:flex; align-items:center; justify-content:center; text-align:center; }
+    .hero::before { content:''; position:absolute; inset:0; background:rgba(0,0,0,0.5); z-index:1; }
+    .hero-text { position:relative; z-index:2; padding:2rem 1.5rem; }
+    .hero-text h1 { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,5vw,2.6rem); color:#fff; padding-top:0; text-shadow:2px 2px 6px rgba(0,0,0,0.5); margin-bottom:0.5rem; }
+    .hero-text p { font-family:'Open Sans',sans-serif; font-size:1.05rem; color:rgba(255,255,255,0.88); margin:0; }
+    @media(max-width:768px){ .hero { min-height:240px; } }
+
+    .about-page { background:#355E3B; padding:3rem 1.5rem 4rem; }
+    .about-page section { background:#fff; color:#1c1c1c; padding:2.2rem 2.5rem; margin:0 auto 1.8rem; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.08); max-width:800px; }
+    .about-page section h2 { font-family:'Playfair Display',serif; font-size:1.6rem; color:#355E3B; margin-bottom:0.9rem; text-align:left; }
+    .about-page section p { font-size:1.02rem; line-height:1.75; color:#333; margin:0; }
+    .about-page section a { color:#355E3B; font-weight:600; }
+    @media(max-width:600px){ .about-page section { padding:1.5rem; } }
+
+    .about-values { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1.2rem; max-width:800px; margin:0 auto 2rem; }
+    .value-card { background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:14px; padding:1.5rem; text-align:center; }
+    .value-card .v-icon { font-size:2rem; margin-bottom:0.5rem; }
+    .value-card h3 { color:#fff; font-size:0.95rem; font-weight:700; margin-bottom:0.3rem; font-family:'Open Sans',sans-serif; }
+    .value-card p { color:rgba(255,255,255,0.93); font-size:0.88rem; margin:0; line-height:1.5; }
+
+    .about-cta { text-align:center; max-width:800px; margin:0 auto; display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; }
+    .about-cta a { display:inline-block; background:#fff; color:#355E3B; font-weight:700; font-family:'Open Sans',sans-serif; padding:0.85rem 2rem; border-radius:999px; text-decoration:none; box-shadow:0 4px 16px rgba(0,0,0,0.12); transition:transform 0.2s; }
+    .about-cta a:hover { transform:translateY(-2px); }
+
+    [data-theme="dark"] .about-page section { background:#243d27; }
+    [data-theme="dark"] .about-page section h2 { color:#a8d5b5; }
+    [data-theme="dark"] .about-page section p { color:#c0d8c4; }
+  }</style><link rel="stylesheet" href="legacy-layer.css"><link rel="stylesheet" href="imported.css"><link rel="icon" href="https://raw.githubusercontent.com/damlapnar/freelance-project/main/favicon.ico"><meta name="robots" content="index,follow"><meta name="description" content="Meet the founder and discover the story behind D’era House, a pastry and custom cake business at 1076 Main Ave in Clifton, New Jersey."><link rel="canonical" href="https://derapastryhouse.com/about"><meta property="og:type" content="website"><meta property="og:site_name" content="D’era House"><meta property="og:title" content="Our Story | D’era House · Clifton, NJ"><meta property="og:description" content="Meet the founder and discover the story behind D’era House, a pastry and custom cake business at 1076 Main Ave in Clifton, New Jersey."><meta property="og:url" content="https://derapastryhouse.com/about"><meta property="og:image" content="https://derapastryhouse.com/cake.jpg"><meta name="twitter:card" content="summary_large_image"></head><body class="about"><div class="bar">Clifton, New Jersey <span>✦</span> Pickup by arrangement</div><header><button class="smallnav" id="toggle" aria-controls="drawer" aria-expanded="false">☰ &nbsp;Menu</button><nav><a href="cakes.html">Custom cakes</a><a href="catering.html">Catering</a><a href="collections.html">Collections</a><a href="products.html">Bakery</a></nav><a class="logo" href="index.html">D’era<span>House</span></a><nav><a href="about.html">Our story</a><a href="locations.html">Visit us</a><a class="chip" href="plan-cake.html">Plan your cake</a></nav><a class="smallnav chip" href="plan-cake.html">Request</a></header><div class="drawer" id="drawer" hidden><div class="menu-group"><small>Collections</small><div class="menu-links"><a href="cakes.html">Custom Cakes</a><a href="catering.html">Dessert Catering</a><a href="collections.html">Sweet &amp; Savory</a><a href="weddings.html">Weddings</a><a href="events.html">Private Events</a><a href="offices.html">Office Orders</a><a href="meetings.html">Meetings</a><a href="plan.html">Plan an Occasion</a></div></div><div class="menu-group menu-secondary"><small>Bakery</small><div class="menu-links"><a href="products.html">Daily Menu</a><a href="gallery.html">Gallery</a><a href="bakery.html">Ordering &amp; Updates</a><a href="about.html">Our Story</a><a href="locations.html">Visit Us</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a></div></div></div><script>const toggle=document.getElementById('toggle'),drawer=document.getElementById('drawer');toggle.onclick=()=>{drawer.hidden=!drawer.hidden;toggle.setAttribute('aria-expanded',!drawer.hidden);toggle.textContent=drawer.hidden?'☰  Menu':'×  Close'};</script><main class="imported inner" id="main-content">
+    <section>
+      <h2><span aria-hidden="true">📰</span> Featured in New Jersey Voyager</h2>
+      <p>Our founder Dilan sat down with New Jersey Voyager to share the story behind D'era House &mdash; from walking past this storefront every day thinking <em>"one day, this place is going to be mine,"</em> to building the bakery by hand, night after night. The first sale? A $1 bottle of water &mdash; and that dollar still sits next to the register today. <a href="https://newjerseyvoyager.com/interview/community-highlights-meet-dilan-of-dera-house/" target="_blank" rel="noopener noreferrer">Read the full interview</a>.</p>
+    </section>
+
+    <section>
+      <h2><span aria-hidden="true">🏆</span> Clifton's #1 Bakery &mdash; BusinessRate 2026</h2>
+      <p>In June 2026, BusinessRate ranked D'era House the <strong>#1 bakery in Clifton, NJ</strong> &mdash; first place in every category. This recognition belongs to our customers: every review, every returning face, every recommendation to a friend made it possible. Thank you, Clifton. <a href="https://businessrate.com/rankings/city__clifton__nj__bakery" target="_blank" rel="noopener noreferrer">See the full rankings</a>.</p>
+    </section>
+
+    <section>
+      <h2>How It Started</h2>
+      <p>D'era House didn't start as a business plan. It started as a kitchen obsession, a need to make things by hand, the right way, and share them with people who could taste the difference. What began as baking for family and friends grew into something the whole neighborhood started talking about. Now we're here, at 1076 Main Ave in Clifton, doing what we love every single day.</p>
+    </section>
+
+    <section>
+      <h2>Woman-Owned, Community-Rooted</h2>
+      <p>D'era House is proudly woman-owned and operated. We believe a great bakery isn't measured by how many locations it has, it's measured by whether the person behind the counter actually cares. We do. Every order matters to us, whether it's a single cheesecake slice or a three-tier wedding cake.</p>
+    </section>
+
+    <section>
+      <h2>Why We Do It This Way</h2>
+      <p>We don't use frozen dough or pre-made fillings. We don't cut corners on ingredients. Everything you eat from D'era House was made today, because that's the only way we know how to do it. The cheesecake base hasn't changed. When something works, you don't mess with it.</p>
+    </section>
+
+    <section>
+      <h2>What Our Customers Mean to Us</h2>
+      <p>"This bakery is more than a business, it's the place we built so that every person who walks through the door feels like they're getting something made just for them. That's the goal every morning when we start baking."</p>
+    </section>
+
+    <div class="about-values">
+      <div class="value-card"><div class="v-icon">🌿</div><h3>Fresh Every Day</h3><p>Made from scratch every morning, no exceptions</p></div>
+      <div class="value-card"><div class="v-icon">💚</div><h3>Real Ingredients</h3><p>No shortcuts, no fillers, you can taste it</p></div>
+      <div class="value-card"><div class="v-icon">🤝</div><h3>Clifton Proud</h3><p>Born here, built here, staying here</p></div>
+      <div class="value-card"><div class="v-icon">🎨</div><h3>Your Vision</h3><p>Custom orders done right, every time</p></div>
+    </div>
+
+    <div class="about-cta">
+      <a href="products.html">See Our Menu</a>
+      <a href="plan-cake.html">Place a Custom Order</a>
+    </div>
+  </main><footer><div><a class="logo" href="index.html">D’era<span>House</span></a><p>1076 Main Ave, Clifton, NJ 07011</p><a href="tel:+12019239776">(201) 923-9776</a><a href="mailto:deragroupllc@gmail.com">Email D’era</a><a href="https://wa.me/12019239776">WhatsApp</a><a href="https://instagram.com/derahousenj">Instagram</a><a href="https://www.grubhub.com/restaurant/dera-pastry-house-1076-main-ave-clifton/12091408" target="_blank" rel="noopener">Order on Grubhub</a></div><div><small>Collections</small><a href="cakes.html">Custom Cakes</a><a href="catering.html">Dessert Catering</a><a href="collections.html">Sweet &amp; Savory</a><a href="weddings.html">Weddings</a><a href="events.html">Private Events</a><a href="offices.html">Office Orders</a><a href="meetings.html">Meetings</a><a href="plan.html">Plan an Occasion</a></div><div><small>Bakery</small><a href="products.html">Daily Menu</a><a href="gallery.html">Gallery</a><a href="bakery.html">Ordering &amp; Updates</a><a href="about.html">Our Story</a><a href="locations.html">Visit Us</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a><a href="policies.html">Policies</a><a href="credits.html">Photo Credits</a></div></footer><script src="simple-browse.js"></script><script src="site-analytics.js"></script></body></html>
