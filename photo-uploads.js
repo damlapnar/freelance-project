@@ -22,3 +22,23 @@ window.getReferencePhotoNames=()=>entries.map(e=>e.file.name);
 window.referenceFiles=()=>entries.map(e=>e.file);
 window.uploadReferencePhotos=async()=>entries.map(e=>({name:e.file.name,url:'attached'}));
 })();
+
+(()=>{
+ const field=document.querySelector('.reference-photos');
+ if(!field)return;
+ const box=document.createElement('div');
+ const label=document.createElement('label');
+ label.textContent='Or paste a link to your inspiration (optional)';
+ const url=document.createElement('input');
+ url.type='url';url.placeholder='https://…';url.maxLength=600;url.pattern='https://.+';url.id='inspiration-link';
+ label.append(url);box.append(label);
+ const hint=document.createElement('p');
+ hint.textContent='If you have trouble attaching a photo, share a link instead or text it to (201) 923-9776 with your name and event date.';
+ box.append(hint);field.append(box);
+ const original=window.uploadReferencePhotos;
+ window.uploadReferencePhotos=async()=>{
+  const list=await original();
+  if(url.value)list.push({name:'Inspiration link',url:url.value});
+  return list;
+ };
+})();

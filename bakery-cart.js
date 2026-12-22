@@ -208,8 +208,8 @@
         document.getElementById('checkout-success').style.display='block';
         form.style.display='none';form.reset();
         cart=[];saveCart();updateBadge();updateCardUI();renderSidebar();
-      }).catch(()=>{
-        status.textContent='Delivery unconfirmed. Your basket is saved. Call (201) 923-9776 before resending.';
+      }).catch(error=>{
+        status.textContent=window.deliveryProblem(error)+' Your basket is saved. Call (201) 923-9776.';
       }).finally(()=>{btn.disabled=false;btn.textContent='Send pickup request'});
   }
 

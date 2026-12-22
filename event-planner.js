@@ -89,8 +89,8 @@ form.onsubmit=async e=>{
   await window.sendDeraRequest({kind:mode,files:window.referenceFiles?.()||[],message:body,subject:config.kind+' request · '+el('date').value,email:el('email').value,name:el('customer').value,phone:el('phone').value});
   status.textContent='Request sent. We’ll review availability and confirm your quote before payment. Your order is confirmed after our approval and payment.';
   submit.textContent='Request sent';
- }catch{
-  status.replaceChildren(document.createTextNode('We could not confirm delivery. Your details are saved below. Please email them to '));
+ }catch(error){
+  status.replaceChildren(document.createTextNode(window.deliveryProblem(error)+' Your details are below. You can email them to '));
   const link=document.createElement('a');link.href='mailto:deragroupllc@gmail.com?subject='+encodeURIComponent(config.kind+' request')+'&body='+encodeURIComponent(body);link.textContent='deragroupllc@gmail.com';status.append(link,document.createTextNode(' or text us at (201) 923-9776.'));
   if(photos.length)status.append(' Attach your photos to the email manually.');
   el('request-copy').hidden=false;submit.disabled=false;

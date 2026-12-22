@@ -31,8 +31,8 @@ get('quote').onsubmit=async e=>{
     name:get('customer').value,email:get('email').value,phone:get('phone').value,files:window.referenceFiles?.()||[]});
   status.textContent='Request sent. We’ll confirm availability and pricing before payment.';
   submit.textContent='Request sent';get('manual').hidden=true;
- }catch{
-  status.textContent='We could not confirm delivery. Check with the bakery before resending.';
+ }catch(error){
+  status.textContent=window.deliveryProblem(error);
   get('manual').hidden=false;submit.disabled=false;
  }finally{get('quote').dataset.uploading='false';status.scrollIntoView({block:'center'})}
 };

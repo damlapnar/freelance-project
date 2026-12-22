@@ -12,9 +12,15 @@ window.sendDeraRequest = async function(request) {
   const res=await fetch('https://formspree.io/f/xrblplgz',{
    method:'POST',headers:{Accept:'application/json'},body:form,signal:controller.signal
   });
+  if(!res.ok)throw Object.assign(Error('Delivery unconfirmed'),{status:res.status});
   const data=await res.json();
-  if(!res.ok||data.ok!==true)throw Error('Delivery unconfirmed');
-  window.gtag?.('event','generate_lead',{form_type:request.kind||'event'});
+  if(data?.ok!==true)throw Object.assign(Error('Delivery unconfirmed'),{status:res.status});
+  try{window.gtag?.('event','generate_lead',{form_type:request.kind||'event'})}catch{}
   return true;
  } finally {clearTimeout(timeout)}
+};
+
+window.deliveryProblem=function(error){
+ const code=error?.status|| (error?.name==='AbortError'?'timeout':error?.name==='TypeError'?'connection':'response');
+ return 'We could not confirm delivery ('+code+'). Check with the bakery before resending.';
 };
