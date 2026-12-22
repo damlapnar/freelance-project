@@ -1,0 +1,79 @@
+/* Mobile layout: clear hierarchy and comfortable touch targets. */
+@media(max-width:740px){
+ html{scroll-padding-top:110px}
+ body{overflow-wrap:break-word}
+ main,section,form,.inner,.planner-wrap,.cake-wrap{min-width:0}
+ img{max-width:100%}
+ header{min-height:84px;gap:10px}
+ .logo{font-size:31px}.logo span{font-size:10px;letter-spacing:1.7px}
+ .smallnav{min-height:44px}.smallnav.chip{padding:13px 12px}
+ .bar{font-size:12px;flex-wrap:wrap;text-align:center}
+ .drawer:not([hidden]){gap:0;padding:14px 20px}
+ .drawer a{padding:12px 8px;min-height:44px;font-size:16px}
+ .index header{inset:0 5% auto;padding:12px 0}
+ .index .drawer:not([hidden]){top:84px}
+ .landing{height:650px;height:calc(min(760px, max(590px, 86svh)));display:block;padding:0 0 76px}
+ .scene{bottom:76px;padding:125px 6% 32px;align-items:flex-end}
+ .scene img{width:100%;object-position:center 40%}
+ .scene:after{background:linear-gradient(180deg,#0b211c99 0%,#0b211c08 30%,#0b211c80 55%,#0b211cf2 100%)}
+ .scene>div{width:100%;max-width:100%}
+ .scene h1,.scene h2{font-size:clamp(42px,11.7vw,62px);line-height:1.08;letter-spacing:-.035em;margin-bottom:21px}
+ .scene small{font-size:12px;line-height:1.5;letter-spacing:1.3px;margin-bottom:14px}
+ .scene small:before{width:22px;margin-right:10px}
+ .scene a{font-size:13px;line-height:1.6;letter-spacing:1px;min-height:44px;padding:10px 0 8px}
+ .toc{left:0;right:0;bottom:0;height:76px;padding:10px 4%;gap:12px;background:#102923;justify-content:flex-start;overflow-x:auto}
+ .toc button{flex:0 0 auto;min-height:44px;font:15px/1.25 Georgia,serif;padding:10px 3px}
+ .toc #play{font:13px Arial;margin-left:auto;min-width:36px}
+ .booking{padding:20px 6%;gap:18px 16px}
+ .booking label{font-size:12px;letter-spacing:1px}
+ .booking input,.booking select{min-height:44px}
+ .booking label:first-child{padding-right:12px}
+ .booking button{min-height:48px;font-size:16px}
+ .inner,.catalog-inner,.cake-wrap{width:88%;margin-top:28px}
+ .inner h1,.intro h1{font-size:39px;line-height:1.13}
+ .inner h2,.intro h2,.home-planning h2{font-size:34px;line-height:1.15}
+ .split{gap:24px;margin:32px 0 44px}
+ .split img{aspect-ratio:4/3}
+ .under{align-items:stretch;gap:16px}
+ .cta,.chip{max-width:100%;text-align:center;line-height:1.4;min-height:44px}
+ .home-planning{width:88%;margin:36px auto}
+ .planning-choices{grid-template-columns:1fr;gap:12px}
+ .planning-choices>a{padding:22px}
+ .planning-choices h3{font-size:27px}
+ .planning-choices p{margin:10px 0 16px}
+ .page-switcher{justify-content:flex-start}
+ .page-switcher a{flex:0 0 auto;padding:13px 16px;min-height:46px}
+ .category-switcher,.browse-bar .category-switcher{justify-content:flex-start;gap:4px}
+ .category-switcher a{flex:0 0 auto;min-height:44px}
+ .custom-menu-note{display:block;padding:14px}
+ .custom-menu-note>a{display:inline-block;margin-top:12px;min-height:44px;padding:10px 0;white-space:normal}
+ .custom-menu-note details{padding:0 0 10px}
+ .catalog-heading h1,.cake-intro h1{font-size:37px;line-height:1.14}
+ .catalog-search{grid-template-columns:1fr}
+ .catalog .photo-menu{grid-template-columns:1fr;gap:22px}
+ .catalog .photo-card>img{aspect-ratio:4/3}
+ .cake-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .cake-category-card h2{font-size:21px;line-height:1.2;letter-spacing:-.02em;margin-bottom:10px}
+ .cake-category-card>div:last-child:not(.cake-photo-pending){padding:12px}
+ .cake-category-card span:not(.cake-photo-pending span){font-size:14px}
+ .cake-gallery{grid-template-columns:1fr}
+ .cake-intro,.cake-detail-heading{align-items:stretch;flex-direction:column;gap:14px}
+ .cake-brief{grid-template-columns:1fr}
+ .planner-wrap{width:90%}
+ .planner-heading h1{font-size:38px;line-height:1.15}
+ .event-planner section{padding:18px;margin:20px 0}
+ .field-grid,.product-checks{grid-template-columns:1fr;gap:18px}
+ .event-planner fieldset{padding:14px;min-width:0}
+ .event-planner input,.event-planner textarea,.event-planner select{font-size:16px}
+ .speech-controls{display:grid;grid-template-columns:1fr;align-items:stretch}
+ .speech-controls>*{width:100%}
+ .planner-types a{min-height:44px}
+ footer{grid-template-columns:1fr 1fr;gap:24px 16px}
+ footer a{padding:8px 0;overflow-wrap:anywhere}
+}
+@media(max-width:360px){
+ .logo{font-size:27px}.logo span{font-size:9px}
+ .smallnav:first-child{min-width:60px}
+ .toc{gap:9px;padding-inline:3%}.toc button{font-size:14px}
+ .cake-category-grid{grid-template-columns:1fr}
+}

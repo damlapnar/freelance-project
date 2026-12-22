@@ -1,0 +1,27 @@
+const get=id=>document.getElementById(id),args=new URLSearchParams(location.search),date=get('date'),pickup=get('pickup'),box=get('box'),count=get('count');
+date.min=pickup.min=new Date().toLocaleDateString('sv-SE',{timeZone:'America/New_York'});
+if(args.get('date')>=date.min)date.value=args.get('date');
+for(const id of ['occasion','box'])if([...get(id).options].some(o=>o.value===args.get(id)))get(id).value=args.get(id);
+function sync(){pickup.max=date.value;if(!pickup.value||pickup.value>date.value)pickup.value=date.value}
+date.onchange=sync;sync();
+function suggest(){if(!count.value||count.value===count.dataset.last)count.value=box.selectedOptions[0].dataset.count||'';count.dataset.last=box.selectedOptions[0].dataset.count||''}
+suggest();box.onchange=suggest;
+if(/^\d{1,6}$/.test(args.get('guests')))count.value=args.get('guests');
+if(args.get('item')==='Mini quiches')get('idea').value='Mini quiches — please specify spinach & cheese, mushroom & cheese, or a mix.';
+const photoItems=['Red velvet cake bites', 'Lemon curd tartlets', 'Chocolate mousse cups', 'Fruit tartlets', 'Mini strawberry cheesecakes', 'Mini cheesecake assortment'];
+photoItems.push('Mini croissant sandwiches','Mini pizza potato bites','Pain au chocolat','Breakfast pastry assortment');
+photoItems.push("Chocolate-covered strawberries","Lotus Biscoff cheesecake bites","Banana pudding cups","Chocolate \u00e9clairs","Brownie bites","Herbed cheese tartlets","Tomato, mozzarella & basil skewers","Cheese puff pastry bites","Mini butter croissants","Cheese-filled mini croissants");
+if(photoItems.includes(args.get('item')))get('idea').value=args.get('item');
+get('quote').oninput=()=>get('manual').hidden=true;
+get('quote').onsubmit=async e=>{
+ e.preventDefault();
+ if(get('quote').dataset.uploading==='true')return;
+ let photos=[];const submit=get('quote').querySelector('button[type=submit]');
+ try{get('quote').dataset.uploading='true';submit.disabled=true;if(window.uploadReferencePhotos)photos=await window.uploadReferencePhotos()}
+ catch{return}
+ finally{get('quote').dataset.uploading='false';submit.disabled=false}
+ const selection=box.selectedOptions[0].textContent;
+ const body=['Hello D’era House,','Could you check availability and pricing?',selection,'Name: '+get('customer').value,'Email: '+get('email').value,'Phone: '+get('phone').value,'Event date: '+date.value,'Occasion: '+get('occasion').value,'Guests: '+count.value,'Clifton pickup: '+pickup.value+' at '+get('time').value+' ET','Theme / colors: '+(get('theme').value||'Not specified'),'Budget: '+(get('budget').value||'Not specified'),'Allergies / dietary needs: '+(get('allergy').value||'Not specified'),get('idea').value,'Reference photos:',...photos.map(photo=>photo.name+' — '+photo.url)].join('\n');
+ get('manual').hidden=false;get('backup').value=body;
+ location.href='mailto:deragroupllc@gmail.com?subject='+encodeURIComponent(selection+' · '+date.value)+'&body='+encodeURIComponent(body)
+};
