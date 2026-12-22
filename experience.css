@@ -57,3 +57,5 @@ body .imported .menu-card-body .card-bottom-row{margin-top:4px}
 
 .share-reference{padding:16px;background:#eef2e8;color:#173d33;margin-top:16px;font:16px/1.5 Arial,sans-serif}
 .share-reference button,.share-reference a{display:block;background:#173d33;color:#fff;padding:12px;margin-top:12px;font:16px Arial,sans-serif;text-align:center;border:0;cursor:pointer}
+
+.cake-browse-bar .cake-category-tabs{scrollbar-width:none}
