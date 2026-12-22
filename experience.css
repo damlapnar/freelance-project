@@ -214,3 +214,29 @@ body .optional-order>summary span{white-space:normal}
  body .imported h1{text-wrap:balance}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.scene,.menu-card,.planning-choices>a{transition:none!important}}
+/* Category links remain visible at every breakpoint. */
+body nav.page-switcher a:nth-child(n):not(.chip),body nav.category-switcher a:nth-child(n):not(.chip),body nav.cake-category-tabs a:nth-child(n):not(.chip){display:inline-flex}
+body .imported .specials-grid .special-card{width:100%;min-width:0;border:1px solid #c9d3c6;background:#fffdf8;box-shadow:none;border-radius:3px;padding:14px}
+body .imported .specials-grid .special-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:2px}
+body .imported .specials-grid .special-card h3{font-size:24px;line-height:1.2}
+body .photo-card .product-details{align-self:stretch;min-width:0;width:100%;max-width:100%;overflow-wrap:anywhere}
+body .photo-card .product-details p{width:100%;min-width:0}
+body .photo-card>div{min-width:0}
+body .photo-card .cta{max-width:100%;white-space:normal;text-align:center}
+body .planning-choices>a>div>span{margin-top:0}
+body .menu-category h2:focus-visible{outline:none;text-decoration:underline;text-decoration-color:#a9bfae;text-decoration-thickness:2px;text-underline-offset:8px}
+@media(max-width:740px){
+ body .page-switcher{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;padding:3px 1%}
+ body .page-switcher a{grid-column:span 3;padding:10px 0;font-size:clamp(12px,3.6vw,15px);white-space:normal;text-align:center}
+ body .page-switcher a:nth-child(n+5){grid-column:span 4}
+ body .page-switcher a:first-child{font-size:clamp(12px,3.45vw,15px)}
+ body .browse-bar .category-switcher{justify-content:space-evenly;gap:0;padding-inline:3px}
+ body .browse-bar .category-switcher a{font-size:clamp(13px,3.8vw,15px);padding:8px 4px}
+}
+@media(max-width:360px){
+ body .page-switcher{display:flex;padding-inline:3px}
+ body .page-switcher a{padding:8px 5px;font-size:13px}
+ body .page-switcher a:first-child{font-size:13px}
+ body .toc{gap:2px}
+}
+@media(min-width:741px) and (max-width:960px){body .page-switcher a{padding-inline:10px}}
