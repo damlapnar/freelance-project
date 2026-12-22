@@ -15,12 +15,12 @@ input.addEventListener('change',()=>{
   if(entries.some(e=>e.file.name===file.name&&e.file.size===file.size&&e.file.lastModified===file.lastModified))continue;
   entries.push({file,preview:URL.createObjectURL(file),})
  }
- input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));status.textContent=errors.join(' ')||entries.length+' photo(s) ready to upload with your request.';render()
+ input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));status.textContent=errors.join(' ')||entries.length+' photo(s) selected. Share separately after sending your request.';render()
 });
 window.getReferencePhotoNames=()=>entries.map(e=>e.file.name);
 
 window.referenceFiles=()=>entries.map(e=>e.file);
-window.uploadReferencePhotos=async()=>entries.map(e=>({name:e.file.name,url:'attached'}));
+window.uploadReferencePhotos=async()=>entries.map(e=>({name:e.file.name,url:'to be shared separately'}));
 })();
 
 (()=>{
@@ -33,7 +33,7 @@ window.uploadReferencePhotos=async()=>entries.map(e=>({name:e.file.name,url:'att
  url.type='url';url.placeholder='https://…';url.maxLength=600;url.pattern='https://.+';url.id='inspiration-link';
  label.append(url);box.append(label);
  const hint=document.createElement('p');
- hint.textContent='If you have trouble attaching a photo, share a link instead or text it to (201) 923-9776 with your name and event date.';
+ hint.textContent='Links go with your request. Selected files stay on your device until you share them separately with the bakery after submitting.';
  box.append(hint);field.append(box);
  const original=window.uploadReferencePhotos;
  window.uploadReferencePhotos=async()=>{
@@ -42,3 +42,26 @@ window.uploadReferencePhotos=async()=>entries.map(e=>({name:e.file.name,url:'att
   return list;
  };
 })();
+
+window.offerPhotoShare=function(status,files,code){
+ if(!files.length)return;
+ const panel=document.createElement('div');
+ panel.className='share-reference';
+ const caption='D’era House photo reference '+code;
+ const info=document.createElement('p');
+ info.textContent='Your photos have not been sent yet. Send them with reference '+code+' to (201) 923-9776. Choose the bakery in your messaging app.';
+ panel.append(info);
+ const share={files,text:caption};
+ if(navigator.canShare?.(share)){
+  const button=document.createElement('button');button.type='button';button.textContent='Share selected photos';
+  button.onclick=async()=>{
+   try{await navigator.share(share)}
+   catch(e){if(e.name!=='AbortError')info.textContent='Attach your photos manually and include reference '+code+' in your message to (201) 923-9776.'}
+  };
+  panel.append(button);
+ }
+ const wa=document.createElement('a');
+ wa.href='https://wa.me/12019239776?text='+encodeURIComponent(caption);
+ wa.target='_blank';wa.rel='noopener noreferrer';wa.textContent='Open WhatsApp and attach photos';
+ panel.append(wa);status.append(panel);
+};

@@ -72,6 +72,8 @@ form.onsubmit=async e=>{
  if(list.length){const id=list[0][0],field=id==='products'?checks[0]:el(id);field.scrollIntoView({block:'center',behavior:'smooth'});field.focus({preventScroll:true});field.reportValidity();return}
  if(!el('reviewed').checked){el('reviewed').focus();el('reviewed').reportValidity();return}
  if(!form.checkValidity()){form.reportValidity();return}
+ const selectedFiles=window.referenceFiles?.()||[];
+ const photoCode=selectedFiles.length?'DH-'+crypto.randomUUID().slice(0,8).toUpperCase():'';
  let photos=[];
  if(form.dataset.uploading==='true'||form.dataset.sending==='true')return;
  const submit=form.querySelector('button[type=submit]');
@@ -81,14 +83,16 @@ form.onsubmit=async e=>{
  if(!el('reviewed').checked)return;
  const products=checks.filter(c=>c.checked).map(c=>c.value).join(', ');
  const service=el('service').selectedOptions[0].textContent;
- const lines=['Hello D’era House,','Please review my '+config.kind.toLowerCase()+' request and prepare a quote.','',...['customer','email','phone','event','date','guests','venue','budget','theme','tiers','allergies'].filter(id=>el(id)).map(id=>(labels[id]||id)+': '+(el(id).value||'Not specified')),...details.map(field=>field.dataset.title+': '+(field.value||'Not specified')),'Products: '+products,'Event time (Eastern): '+(el('event-time').value||'Not specified'),'Flavors / fillings / decoration: '+(el('flavors').value||'See original description'),'Service requested: '+service,'Address: '+(el('address').value||'Not specified'),'Preferred pickup / delivery date: '+(el('fulfillment-date').value||'Not specified'),'Preferred pickup / delivery time (Eastern): '+(el('fulfillment-time').value||'Not specified'),'Other details / links: '+(el('extra').value||'Not specified'),'',...(window.getSelectedCakeExtras?['Selected add-ons (excludes base cake, other custom work, tax and delivery):',...window.getSelectedCakeExtras().lines.map(([name,amount])=>name+': $'+amount.toFixed(2)),'Selected add-on subtotal: $'+window.getSelectedCakeExtras().total.toFixed(2)]:[]),'Original description / speech transcript:',story.value||'Not provided','','Reference photos:',...photos.map(photo=>photo.name+' — '+photo.url)];
+ const lines=['Hello D’era House,','Please review my '+config.kind.toLowerCase()+' request and prepare a quote.','',...['customer','email','phone','event','date','guests','venue','budget','theme','tiers','allergies'].filter(id=>el(id)).map(id=>(labels[id]||id)+': '+(el(id).value||'Not specified')),...details.map(field=>field.dataset.title+': '+(field.value||'Not specified')),'Products: '+products,'Event time (Eastern): '+(el('event-time').value||'Not specified'),'Flavors / fillings / decoration: '+(el('flavors').value||'See original description'),'Service requested: '+service,'Address: '+(el('address').value||'Not specified'),'Preferred pickup / delivery date: '+(el('fulfillment-date').value||'Not specified'),'Preferred pickup / delivery time (Eastern): '+(el('fulfillment-time').value||'Not specified'),'Other details / links: '+(el('extra').value||'Not specified'),'',...(window.getSelectedCakeExtras?['Selected add-ons (excludes base cake, other custom work, tax and delivery):',...window.getSelectedCakeExtras().lines.map(([name,amount])=>name+': $'+amount.toFixed(2)),'Selected add-on subtotal: $'+window.getSelectedCakeExtras().total.toFixed(2)]:[]),'Original description / speech transcript:',story.value||'Not provided','','Reference photos:',...(photoCode?['Expect photos separately with reference '+photoCode]:[]),...photos.filter(photo=>photo.url.startsWith('https://')).map(photo=>photo.name+' — '+photo.url)];
  const body=lines.join('\n');el('request-copy').value=body;
  const backup=el('email-backup'),status=backup.querySelector('p');backup.hidden=false;
  form.dataset.sending='true';submit.disabled=true;status.textContent='Sending your request…';status.setAttribute('role','status');status.setAttribute('aria-live','polite');el('request-copy').hidden=true;
  try{
-  await window.sendDeraRequest({kind:mode,files:window.referenceFiles?.()||[],message:body,subject:config.kind+' request · '+el('date').value,email:el('email').value,name:el('customer').value,phone:el('phone').value});
+  await window.sendDeraRequest({kind:mode,message:body,subject:config.kind+' request · '+el('date').value,email:el('email').value,name:el('customer').value,phone:el('phone').value});
   status.textContent='Request sent. We’ll review availability and confirm your quote before payment. Your order is confirmed after our approval and payment.';
   submit.textContent='Request sent';
+  if(selectedFiles.length){try{window.offerPhotoShare(status,selectedFiles,photoCode)}catch{status.append(' Please text photos separately to (201) 923-9776 with reference '+photoCode+'.')}}
+  
  }catch(error){
   status.replaceChildren(document.createTextNode(window.deliveryProblem(error)+' Your details are below. You can email them to '));
   const link=document.createElement('a');link.href='mailto:deragroupllc@gmail.com?subject='+encodeURIComponent(config.kind+' request')+'&body='+encodeURIComponent(body);link.textContent='deragroupllc@gmail.com';status.append(link,document.createTextNode(' or text us at (201) 923-9776.'));

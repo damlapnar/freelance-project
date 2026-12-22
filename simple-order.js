@@ -32,7 +32,7 @@ if(planner){
  const photos=fields.querySelector('.reference-photos');
  if(photos){
   for(const text of [...photos.querySelectorAll('p')]){if(!text.id)text.remove()}
-  const hint=document.createElement('p');hint.textContent='Up to 3 inspiration photos · 5 MB each.';photos.prepend(hint);
+  const hint=document.createElement('p');hint.textContent='Share up to 3 photos separately after submitting (5 MB each), or include a link below.';photos.prepend(hint);
   selection.append(photos);
  }
  if(story){
