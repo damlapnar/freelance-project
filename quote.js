@@ -22,6 +22,17 @@ get('quote').onsubmit=async e=>{
  finally{get('quote').dataset.uploading='false';submit.disabled=false}
  const selection=box.selectedOptions[0].textContent;
  const body=['Hello D’era House,','Could you check availability and pricing?',selection,'Name: '+get('customer').value,'Email: '+get('email').value,'Phone: '+get('phone').value,'Event date: '+date.value,'Occasion: '+get('occasion').value,'Guests: '+count.value,'Clifton pickup: '+pickup.value+' at '+get('time').value+' ET','Theme / colors: '+(get('theme').value||'Not specified'),'Budget: '+(get('budget').value||'Not specified'),'Allergies / dietary needs: '+(get('allergy').value||'Not specified'),get('idea').value,'Reference photos:',...photos.map(photo=>photo.name+' — '+photo.url)].join('\n');
- get('manual').hidden=false;get('backup').value=body;
- location.href='mailto:deragroupllc@gmail.com?subject='+encodeURIComponent(selection+' · '+date.value)+'&body='+encodeURIComponent(body)
+
+ const status=get('delivery-status');
+ get('backup').value=body;
+ get('quote').dataset.uploading='true';submit.disabled=true;status.textContent='Sending your request…';
+ try{
+  await window.sendDeraRequest({kind:'collection',subject:(get("customer").value.startsWith("TEST - DO NOT FULFILL")?"TEST - DO NOT FULFILL - ":"")+selection+' · '+date.value,message:body,
+    name:get('customer').value,email:get('email').value,phone:get('phone').value,files:window.referenceFiles?.()||[]});
+  status.textContent='Request sent. We’ll confirm availability and pricing before payment.';
+  submit.textContent='Request sent';get('manual').hidden=true;
+ }catch{
+  status.textContent='We could not confirm delivery. Check with the bakery before resending.';
+  get('manual').hidden=false;submit.disabled=false;
+ }finally{get('quote').dataset.uploading='false';status.scrollIntoView({block:'center'})}
 };

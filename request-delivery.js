@@ -1,15 +1,20 @@
-// Reuse the existing website's Formspree inbox. No payment or invoice is created here.
-window.sendDeraRequest = async function (request) {
- const controller = new AbortController();
- const timeout = setTimeout(() => controller.abort(), 25000);
+/* One submission per action. Do not retry automatically after an ambiguous response. */
+window.sendDeraRequest = async function(request) {
+ const form = new FormData();
+ for (const [key,value] of Object.entries({
+  name:request.name,email:request.email,phone:request.phone||'',
+  _subject:request.subject,message:request.message,_gotcha:''
+ })) form.append(key,value);
+ for (const [i,file] of (request.files||[]).entries()) form.append('reference_'+(i+1),file,file.name);
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),30000);
  try {
-  const response = await fetch('https://formspree.io/f/xrblplgz', {
-   method: 'POST', signal: controller.signal,
-   headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-   body: JSON.stringify({ name: request.name, email: request.email, phone: request.phone, _subject: request.subject, message: request.message, _gotcha: '' }),
+  const res=await fetch('https://formspree.io/f/xrblplgz',{
+   method:'POST',headers:{Accept:'application/json'},body:form,signal:controller.signal
   });
-  let result; try { result = await response.json(); } catch { throw new Error('The service did not confirm your request.'); }
-  if (!response.ok || result.ok !== true) throw new Error('The service did not confirm your request.');
+  const data=await res.json();
+  if(!res.ok||data.ok!==true)throw Error('Delivery unconfirmed');
+  window.gtag?.('event','generate_lead',{form_type:request.kind||'event'});
   return true;
- } finally { clearTimeout(timeout); }
+ } finally {clearTimeout(timeout)}
 };

@@ -105,6 +105,7 @@
   /* ── BADGE ── */
   function updateBadge() {
     loadCart();
+    window.dispatchEvent(new Event('basket-change'));
     const count = cart.reduce((s, i) => s + i.qty, 0);
     document.querySelectorAll('.cart-count').forEach(el => {
       el.textContent = count;
@@ -166,6 +167,9 @@
     loadCart();
     if (cart.length === 0) return;
     const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    document.getElementById('checkout-success').style.display='none';
+    document.getElementById('pickup-order-form').style.display='block';
+    document.getElementById('pickup-status').textContent='';
     const summary = cart.map(i => `${i.qty}x ${i.name} ($${(i.price * i.qty).toFixed(2)})`).join('\n');
 
     document.getElementById('checkout-order-summary').innerHTML = cart.map(i => `<p role="listitem" style="margin:0 0 .2rem;color:#333">${esc(i.qty + 'x ' + i.name)} — $${(i.price * i.qty).toFixed(2)}</p>`).join('');
@@ -194,19 +198,19 @@
     btn.textContent = 'Sending...';
 
     const data = new FormData(form);
-    fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
-      .then(r => {
-        if (r.ok) {
-          document.getElementById('checkout-success').style.display = 'block';
-          form.style.display = 'none';
-          cart = []; saveCart(); updateBadge();
-          setTimeout(() => { closeCheckout(); closeSidebar(); document.getElementById('checkout-success').style.display = 'none'; form.style.display = 'block'; }, 4000);
-        } else {
-          btn.disabled = false; btn.textContent = 'Place Order';
-          alert('Something went wrong. Please try again or call us at (201) 923-9776.');
-        }
-      })
-      .catch(() => { btn.disabled = false; btn.textContent = 'Place Order'; alert('Network error. Please call us at (201) 923-9776.'); });
+    const status=document.getElementById('pickup-status');
+    status.textContent='Sending your request…';
+    window.sendDeraRequest({kind:'pickup',name:data.get('name'),email:data.get('email'),phone:data.get('Phone'),
+      subject:'Bakery pickup request · '+data.get('Pickup'),
+      message:['Pickup (Clifton, NJ): '+data.get('Pickup'),data.get('Order'),'Estimated total: '+data.get('Total'),'Notes: '+data.get('Notes')].join('\n')})
+      .then(()=>{
+        status.textContent='';
+        document.getElementById('checkout-success').style.display='block';
+        form.style.display='none';form.reset();
+        cart=[];saveCart();updateBadge();updateCardUI();renderSidebar();
+      }).catch(()=>{
+        status.textContent='Delivery unconfirmed. Your basket is saved. Call (201) 923-9776 before resending.';
+      }).finally(()=>{btn.disabled=false;btn.textContent='Send pickup request'});
   }
 
   function esc(s) { return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -229,7 +233,7 @@
     </div>
     <p class="cart-pickup-note">&#x1F4CD; Request first &mdash; payment after our confirmation</p>
     <button id="cart-checkout-btn" class="cart-checkout-btn" onclick="openCheckout()" disabled>
-      Place Order &rarr;
+      Review pickup request &rarr;
     </button>
   </div>
 </aside>
@@ -253,10 +257,10 @@
         A deposit is required to confirm your order. For custom cake orders, a 50% deposit is collected before we begin. <strong>We will contact you</strong> with deposit payment details after you submit.
       </div>
     </div>
-    <form id="pickup-order-form" action="https://api.web3forms.com/submit" method="POST">
-      <input type="hidden" name="access_key" value="a10ef4ae-2861-41cb-9942-55013c6c3079">
-      <input type="hidden" name="subject" value="New Pickup Order — D'era House">
-      <input type="hidden" name="from_name" value="D'era House">
+    <form id="pickup-order-form" action="https://formspree.io/f/xrblplgz" method="POST">
+
+
+
       <input type="hidden" id="checkout-hidden-order" name="Order">
       <input type="hidden" id="checkout-hidden-total" name="Total">
       <p class="co-required-note">* Required fields</p>
@@ -280,10 +284,10 @@
         <label for="co-notes">Special Instructions</label>
         <textarea id="co-notes" name="Notes" rows="2" placeholder="Allergies, decorations, etc."></textarea>
       </div>
-      <button type="submit" class="co-submit-btn">Place Order &mdash; Pay at Pickup</button>
+      <button type="submit" class="co-submit-btn">Send pickup request</button><p id="pickup-status" role="status"></p>
     </form>
     <div id="checkout-success" style="display:none" class="checkout-success-msg">
-      &#x2705; Order received! We'll contact you shortly to confirm your deposit and pickup details &mdash; 1076 Main Ave, Clifton NJ.
+      &#x2705; Request sent! We'll contact you shortly to confirm your deposit and pickup details &mdash; 1076 Main Ave, Clifton NJ.
     </div>
     </div>
   </div>
@@ -382,8 +386,12 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     injectCartHTML();
-    injectContactFloat();
-    injectScrollTop();
+    const showBasket=()=>{if(location.hash==='#basket'){openSidebar();history.replaceState(null,'',location.pathname+location.search)}};
+    window.addEventListener('hashchange',showBasket);
+    window.addEventListener('storage',()=>{loadCart();updateBadge();renderSidebar();updateCardUI()});
+    showBasket();
+
+
     loadCart();
     renderSidebar();
     updateBadge();
