@@ -43,3 +43,17 @@
 #cake-live-summary dd{margin:0;overflow-wrap:anywhere}
 
 .cake-extras-total{font-size:22px;font-weight:600;padding:16px;background:#e1e8dc}
+
+.event-planner .quick-fields .quick-group,.event-planner .review-panel{padding:17px;margin:12px 0}
+.event-planner .field-grid,.event-planner .product-checks{gap:12px}
+.event-planner .quick-group h2,.event-planner .review-panel h2{font-size:24px;margin:0 0 12px}
+.event-planner .optional-order{padding:12px 15px;margin:12px 0}
+.event-planner .optional-order summary{font-size:18px;min-height:28px}
+.event-planner .optional-order summary span{margin-top:2px}
+.event-planner .quick-group .planner-small{margin:12px 0 0}
+.event-planner .quick-group label{gap:4px}
+.event-planner .quick-group :is(input:not([type=checkbox]),select){padding:9px;min-height:44px}
+.event-planner .quick-group .reference-photos{margin:12px 0}
+.event-planner .quick-group .quick-group{padding:0;border:none}
+.event-planner .optional-order-body>*{min-width:0}
+@media(max-width:600px){.event-planner .quick-fields .quick-group{padding:13px}.event-planner .product-checks{gap:8px}.event-planner .quick-group .product-checks label{font-size:15px;align-items:center;min-height:32px}}

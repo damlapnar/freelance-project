@@ -14,7 +14,7 @@ if(mode==='cake'){
  const category=(window.cakeCategories||[]).find(c=>c.id===params.get('category'));
  if(category){config.occasion=category.occasion;config.kind='Custom cake · '+category.title;document.querySelector('.planner-heading small').textContent=category.title}
  const categoryField=el('cake-category');if(categoryField)categoryField.value=category?.title||'Custom cake';
- document.querySelector('.planner-heading p').textContent='Choose your cake and date. Add extra details if you want to.';
+ document.querySelector('.planner-heading p').textContent='Choose a flavor or ask us to recommend one. Add a cake message if you like.';
  story.placeholder='We need a '+(category?.occasion.toLowerCase()||'celebration')+' cake for 20 guests on June 12, 2027. Vanilla sponge with strawberry filling, ivory and sage green decorations, and a personal message. Our budget is $150 total.';
  const cakeCheck=checks.find(c=>c.value===(category?.id==='wedding'?'Wedding cake':'Celebration cake'));if(cakeCheck)cakeCheck.checked=true
 }
@@ -36,7 +36,7 @@ if(mode==='meeting'){questions.date='What is the meeting date?';questions.guests
 function missing(){
  const list=[];
  for(const [id,question] of Object.entries(questions)){const field=el(id);if(field.required&&(!field.value.trim()||!field.validity.valid))list.push([id,question])}
- if(!checks.some(c=>c.checked))list.push(['products','Which products or services would you like?']);
+ checks[0].setCustomValidity(checks.some(c=>c.checked)?'':'Please choose at least one item.');if(!checks.some(c=>c.checked))list.push(['products','Which products or services would you like?']);
  return list
 }
 function updateCakeSummary(){
@@ -49,13 +49,13 @@ function updateCakeSummary(){
 }box.appendChild(dl)
 }
 function renderQuestions(){
- serviceFields();updateCakeSummary();
+ checks[0].setCustomValidity('');serviceFields();updateCakeSummary();
 }
 function fillFromStory(){
  const result=parseEventStory(story.value),applied=[];
  for(const [id,value] of Object.entries(result.fields)){
   if(!el(id)||manual.has(id))continue;
-  if(!el(id).value||auto[id]===el(id).value){el(id).value=value;auto[id]=value;applied.push(labels[id]||id)}
+  if(!el(id).value||auto[id]===el(id).value){el(id).value=value;auto[id]=value;const panel=el(id).closest('details');if(panel)panel.open=true;applied.push(labels[id]||id)}
  }
  for(const id of Object.keys(auto)){if(!(id==='event'&&config.occasion)&&!(id in result.fields)&&!manual.has(id)&&el(id).value===auto[id]){el(id).value='';delete auto[id]}}
  for(const check of checks){if(manual.has('product:'+check.value))continue;if(result.products.includes(check.value)){check.checked=true;autoProducts.add(check.value)}else if(autoProducts.has(check.value)){check.checked=false;autoProducts.delete(check.value)}}

@@ -2,6 +2,25 @@ const get=id=>document.getElementById(id),args=new URLSearchParams(location.sear
 date.min=pickup.min=new Date().toLocaleDateString('sv-SE',{timeZone:'America/New_York'});
 if(args.get('date')>=date.min)date.value=args.get('date');
 for(const id of ['occasion','box'])if([...get(id).options].some(o=>o.value===args.get(id)))get(id).value=args.get(id);
+const fulfil=get('fulfil'),town=get('town');
+function showService(){
+ const delivery=fulfil.value!=='pickup';
+ get('town-row').hidden=!delivery;
+ town.required=delivery;
+ town.disabled=!delivery;
+ get('when-label').textContent=delivery?'Requested delivery date':'Pickup date';
+ get('time-label').textContent=(delivery?'Delivery':'Pickup')+' time (optional, ET)';
+}
+fulfil.addEventListener('change',showService);
+window.addEventListener('pageshow',showService);
+showService();
+const occasionPanel=get('occasion').closest('details');
+if(get('occasion').value && occasionPanel){
+ const tag=document.createElement('span');
+ tag.textContent=get('occasion').value+' · ';
+ occasionPanel.querySelector('summary').prepend(tag);
+ get('occasion').addEventListener('change',()=>tag.textContent=get('occasion').value?get('occasion').value+' · ':'');
+}
 function sync(){pickup.max=date.value;if(!pickup.value||pickup.value>date.value)pickup.value=date.value}
 date.onchange=sync;sync();
 function suggest(){if(!count.value||count.value===count.dataset.last)count.value=box.selectedOptions[0].dataset.count||'';count.dataset.last=box.selectedOptions[0].dataset.count||''}
@@ -12,6 +31,7 @@ const photoItems=['Red velvet cake bites', 'Lemon curd tartlets', 'Chocolate mou
 photoItems.push('Mini croissant sandwiches','Mini pizza potato bites','Pain au chocolat','Breakfast pastry assortment');
 photoItems.push("Chocolate-covered strawberries","Lotus Biscoff cheesecake bites","Banana pudding cups","Chocolate \u00e9clairs","Brownie bites","Herbed cheese tartlets","Tomato, mozzarella & basil skewers","Cheese puff pastry bites","Mini butter croissants","Cheese-filled mini croissants");
 if(photoItems.includes(args.get('item')))get('idea').value=args.get('item');
+get('quote').addEventListener('invalid',e=>{const panel=e.target.closest('details');if(panel)panel.open=true},true);
 get('quote').oninput=()=>get('manual').hidden=true;
 get('quote').onsubmit=async e=>{
  e.preventDefault();
@@ -23,7 +43,7 @@ get('quote').onsubmit=async e=>{
  catch{return}
  finally{get('quote').dataset.uploading='false';submit.disabled=false}
  const selection=box.selectedOptions[0].textContent;
- const body=['Hello D’era House,','Could you check availability and pricing?',selection,'Name: '+get('customer').value,'Email: '+get('email').value,'Phone: '+get('phone').value,'Event date: '+date.value,'Occasion: '+get('occasion').value,'Guests: '+count.value,'Clifton pickup: '+pickup.value+' at '+get('time').value+' ET','Theme / colors: '+(get('theme').value||'Not specified'),'Budget: '+(get('budget').value||'Not specified'),'Allergies / dietary needs: '+(get('allergy').value||'Not specified'),get('idea').value,'Reference photos:',...(photoCode?['Expect photos separately with reference '+photoCode]:[]),...photos.filter(photo=>photo.url.startsWith('https://')).map(photo=>photo.name+' — '+photo.url)].join('\n');
+ const body=['Hello D’era House,','Could you check availability and pricing?',selection,'Name: '+get('customer').value,'Email: '+get('email').value,'Phone: '+get('phone').value,'Event date: '+date.value,'Occasion: '+get('occasion').value,'Guests: '+count.value,'Service: '+fulfil.selectedOptions[0].textContent+(fulfil.value==='pickup'?'':' in '+town.value.trim()),'Requested date: '+pickup.value+(get('time').value?' at '+get('time').value+' ET':' (time to confirm)'),'Theme / colors: '+(get('theme').value||'Not specified'),'Budget: '+(get('budget').value||'Not specified'),'Allergies / dietary needs: '+(get('allergy').value||'Not specified'),get('idea').value,'Reference photos:',...(photoCode?['Expect photos separately with reference '+photoCode]:[]),...photos.filter(photo=>photo.url.startsWith('https://')).map(photo=>photo.name+' — '+photo.url)].join('\n');
 
  const status=get('delivery-status');
  get('backup').value=body;
