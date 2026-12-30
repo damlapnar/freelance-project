@@ -37,7 +37,8 @@
 
     const base=h-parseFloat(getComputedStyle(host).bottom);
     const blocks=[];
-    for(const x of document.querySelectorAll('a,button,input,textarea,select,summary,.toc,.prices,.dh-contact-row')){
+    const protectCopy=mobile&&!!document.querySelector('.dh-price');
+    for(const x of document.querySelectorAll('a,button,input,textarea,select,summary,.toc,.prices,.dh-contact-row,.dh-block:not(.dh-rose) .dh-content'+(protectCopy?',main p,main h2,main h1':''))){
       const r=x.getBoundingClientRect();
       if(!r.width||!r.height||r.bottom<0||r.top>h||r.right<0||r.left>w)continue;
       const cs=getComputedStyle(x);
@@ -57,6 +58,7 @@
       const score=base-bottom+(left?165:0);
       if(!best||score<best.score)best={left,bottom,score};
     }
+    if(protectCopy&&(!best||base-best.bottom>165)){host.hidden=true;return}
     const left=best?.left||false;
     const bottom=best?.bottom||base;
     host.style.left=left?'16px':'auto';
