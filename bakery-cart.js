@@ -274,7 +274,7 @@
       </div>
       <div class="co-field">
         <label for="co-phone">Phone</label>
-        <input id="co-phone" type="tel" name="Phone" placeholder="(201) 555-0000">
+        <input required id="co-phone" name="Phone" type="tel" autocomplete="tel" maxlength="25" pattern="(?=(?:[^0-9]*[0-9]){7,15}[^0-9]*$)[0-9 +\\(\\)\\.\\-]+" title="Enter a phone number with 7 to 15 digits">
       </div>
       <div class="co-field">
         <label for="co-pickup">Pickup Date &amp; Time *</label>

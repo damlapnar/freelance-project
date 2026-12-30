@@ -5,7 +5,7 @@ if(planner){
  const fields=planner.querySelector('.planner-fields');
  const story=document.querySelector('.story-panel');
  const optional=document.createElement('details');optional.className='optional-order';
- optional.innerHTML='<summary>More options <span>Phone, budget, timing and special requests</span></summary><div class="optional-order-body"></div>';
+ optional.innerHTML='<summary>More options <span>Budget, timing and special requests</span></summary><div class="optional-order-body"></div>';
  const advanced=optional.querySelector('div');
  const selected=new Set();
  function group(title,ids){
@@ -20,7 +20,7 @@ if(planner){
  }
  const selection=group(mode==='cake'?'Your cake':'Your selection',mode==='cake'?['event','cake-size','cake-flavor','cake-filling','cake-message']:['event','guests','products']);
  const logistics=group('Date & arrangements',mode==='cake'?['date','guests','service','address','allergies']:['date','service','address','allergies']);
- const contact=group('Your contact details',['customer','email']);
+ const contact=group('Your contact details',['customer','email','phone']);
  // Collect remaining fields before removing their old layout.
  for(const label of [...fields.querySelectorAll('label')]){
   if(label.closest('fieldset')||selected.has(label))continue;
@@ -72,7 +72,7 @@ if(planner){
   const label=field.closest('label');
   if(label?.firstChild?.nodeType===3)label.firstChild.textContent=label.firstChild.textContent.replace(/ *\(optional\)/i,'');
  }
- if(mode==='cake')optional.querySelector('summary span').textContent='Phone, budget, timing and other notes';
+ if(mode==='cake')optional.querySelector('summary span').textContent='Budget, timing and other notes';
  
  const old=document.querySelector('.planner-types + p');if(old)old.remove();
  planner.addEventListener('submit',()=>{

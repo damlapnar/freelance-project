@@ -1,0 +1,96 @@
+@font-face{font-family:Edition;src:url(BodoniModa_400Regular.ttf)}
+@font-face{font-family:Edition;font-style:italic;src:url(BodoniModa_400Regular_Italic.ttf)}
+@font-face{font-family:HouseSans;src:url(DMSans_400Regular.ttf)}
+body{--ink:#113e34;--paper:#fcf8ef;--gold:#a47841;background-color:var(--paper)!important}
+body.index .bar,body>.bar{display:block!important;background:#113e34!important;color:#fff9ea!important;text-align:center;padding:8px!important;font:11px HouseSans,Arial!important;letter-spacing:2px;text-transform:uppercase}
+body.index>header,body>header{position:relative!important;inset:auto!important;margin:auto!important;background:#fcf8ef!important;padding:15px 4%!important;color:var(--ink)!important;border-bottom:1px solid #d9c8aa!important}
+body>header nav a,body>header .logo,body>header .smallnav{color:var(--ink)!important}
+body>header .chip{background:var(--ink)!important;color:white!important;border:none!important}
+body.index .drawer:not([hidden]){top:auto!important;background:var(--paper);color:var(--ink)}
+body.index .landing{height:clamp(530px,66svh,820px);background:radial-gradient(ellipse at left bottom,#efdfc3,transparent 60%),#fcf8ef;color:var(--ink);border-bottom:1px solid #b49060}
+body.index .scene{padding:0 0 38px 5%;align-items:center}
+body.index .scene:after{display:none}
+body.index .scene img{width:50%;height:100%;object-fit:cover;object-position:50% 51%;filter:none;transform:none}
+body.index .scene>div{width:46%;text-shadow:none}
+body.index .scene small{display:block;color:#805426;font:12px HouseSans,Arial;letter-spacing:2.3px;margin:0 0 22px}
+body.index .scene small:before{background:#a37742}
+body.index .scene :is(h1,h2){font:400 6.2vw/1.04 Edition,Georgia;letter-spacing:-.055em;color:var(--ink);margin:0 0 26px}
+body.index .scene i{color:#834634;font-size:.83em}
+body.index .scene a{background:#123e34;color:#fffaf0;font:15px/1.4 HouseSans,Arial;text-transform:none;letter-spacing:.2px;padding:14px 23px;border:0;min-height:46px}
+body.index .scene a:after{content:' ⟶';margin-left:12px}
+body.index .toc{left:5%;bottom:4%;gap:2vw}
+body.index .toc button{font:14px HouseSans,Arial;color:#27483d;text-shadow:none}
+body.index .toc button[aria-pressed=true]{color:#814532;border-bottom:2px solid}
+body.index .scene>div:after{content:'';position:absolute;left:43%;bottom:8%;width:13%;aspect-ratio:4/5;background:center/cover url(fruit-tartlets.jpg);border:7px solid #fffaf0;box-shadow:0 8px 30px #35240c29;transform:rotate(-5deg);pointer-events:none}
+body.index .scene:nth-child(n+2)>div:after{display:none}
+body .prices{display:flex;justify-content:center;align-items:stretch;background:#113e34;color:#fffaf0;padding:22px 3%;gap:0}
+body .prices a{display:grid;gap:5px;text-decoration:none;color:inherit;text-align:center;width:33%;font:clamp(18px,2vw,32px)/1.15 Edition,Georgia;padding:4px}
+body .prices a+a{border-left:1px solid #b99865}
+body .prices span{font:14px HouseSans,Arial;color:#f2dcb1}
+body .prices a:hover,body.index .scene a:hover{background:#295447}
+body .startprice{display:block;font:italic 28px/1.3 Edition,Georgia;color:#854c38;margin:12px 0}
+body main :is(.dh-content h2,.cake-intro h1,.catalog-heading h1,.quick-home h2,.dera-press__head h2,.inner h1),body.index .quick-home h2{font-family:Edition,Georgia!important;font-weight:400;letter-spacing:-.04em}
+body main .dh-block{border:1px solid #cfbb98;border-radius:0;background:#edf0e6}
+body main .dh-rose{background:#f4e6dd}
+body main .dh-content :is(p,label,a),body header nav,body main .dh-shortcuts a{font-family:HouseSans,Arial}
+body main .dh-content .dh-button{border-radius:0}
+body footer{border-top:3px double #b7996d}
+body.index .review-link{padding:15px}
+@media(max-width:800px){
+body.index .landing{height:clamp(520px,72svh,690px)}
+body.index .scene{padding:0 5% 66px;align-items:flex-end}
+body.index .scene img{width:100%;height:59%;object-position:50% 47%}
+body.index .scene>div{width:96%;padding:18px 5% 3px;background:#fcf8ef;box-shadow:0 -2px 0 #b79761;margin:auto;text-align:center;position:absolute;bottom:59px;left:2%}
+body.index .scene>div:after{display:none}
+body.index .scene :is(h1,h2){font-size:clamp(40px,11vw,54px);margin-bottom:13px}
+body.index .scene small{font-size:10px;letter-spacing:1.4px;margin-bottom:9px}
+body.index .scene small:before{display:none}
+body.index .scene a{padding:11px 18px;font-size:14px}
+body.index .toc{bottom:5px;left:3%;right:3%;justify-content:space-between}
+body.index .toc button{font-size:13px}
+body .prices{padding:15px 1%}
+body .prices a{font-size:clamp(14px,4.1vw,22px);align-content:space-between}
+body .prices span{font-size:12px}
+body .startprice{font-size:22px}
+body.index>header,body>header{padding:10px 4%!important}
+}
+
+html body.index main .landing .scene small{color:#784b22!important;text-shadow:none!important}html body.index .landing .scene:after{display:none!important}html body.index .scene>div{box-sizing:border-box}html body.index .scene>div a{color:#fffaf0!important}html body.index .landing .scene h1,html body.index .landing .scene h2{color:#113e34!important}@media(max-width:800px){html body.index main .landing .scene>div{width:96%!important;max-width:none!important;bottom:59px!important}html body.index .landing .scene img{width:100%!important;height:59%!important}html body.index main .landing .toc{bottom:4px!important}html body.index .bar{font-size:10px!important}}
+html body.index .landing .toc{background:#fcf8ef!important;margin:0;overflow:visible!important;padding:0 10px;height:auto;gap:1.5vw}
+html body.index .landing .toc button{color:#153e33!important;min-height:44px;line-height:1.2;text-shadow:none!important}
+html body.index .landing .toc button[aria-pressed=true]{border-bottom:2px solid #914931!important;color:#87391e!important;font-weight:bold}
+html body.index .landing .scene.active{cursor:default}
+body .prices a:nth-child(n){width:25%}
+body .officepick{display:grid;gap:6px;margin:16px 0}
+body .officepick a{font:600 15px/1.4 HouseSans,Arial;padding:11px 12px;color:#163f35;background:#f1e8d5;border-left:2px solid #ad8758;text-decoration:none}
+body .officepick a:hover{background:#e4ecd8}
+body #packages .pkgphoto{width:100%;height:160px;object-fit:cover;margin-bottom:18px}
+body #repeatTeam{background:#f4e7dd;color:#153b33;padding:clamp(22px,4vw,60px);margin:24px auto}
+body #repeatTeam a{display:inline-block;margin:6px 10px 6px 0}
+body #repeatTeam h2,body .hero .copy h1{font-family:Edition,Georgia}
+body .hero .copy h1{font-size:clamp(42px,5.5vw,86px);line-height:1.03;margin:14px 0}
+body .hero .copy{padding-block:24px}
+body #quote,body #packages,body #platter{scroll-margin-top:12px}
+@media(max-width:800px){
+html body.index main .landing{height:clamp(388px,calc(100svh - 240px),595px)!important;padding:0;overflow:hidden;background:#fcf8ef}
+html body.index main .landing .scene{inset:0!important;padding:0!important}
+html body.index main .landing .scene img{height:calc(100% - 220px)!important;object-position:center 45%}
+html body.index main .landing .scene>div{height:182px!important;bottom:53px!important;left:3%!important;width:94%!important;padding:10px 4px!important;display:flex;flex-direction:column;justify-content:center;align-items:center}
+html body.index main .landing .scene :is(h1,h2){font-size:clamp(33px,10vw,43px)!important;line-height:1!important;margin:0 0 9px!important}
+html body.index main .landing .scene small{font-size:10px!important;line-height:1.2;margin:0 0 7px!important}
+html body.index main .landing .scene a{padding:10px 14px!important;line-height:1.4!important;min-height:42px!important}
+html body.index main .landing .toc{display:flex!important;align-items:center;justify-content:space-evenly;left:0;right:0;gap:0;bottom:3px!important;padding:0;height:48px!important;z-index:5}
+html body.index main .landing .toc button{display:block!important;flex:0 0 auto!important;min-width:0;margin:0;padding:0 2px;font:clamp(12px,3.4vw,15px)/1.2 HouseSans,Arial}
+html body.index main .landing .toc #play{position:absolute;right:10px;bottom:calc(clamp(388px,100svh - 240px,595px) - 58px);background:#133b32ee;color:white!important;border-radius:50%;width:44px}
+html body.index .prices{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0}
+html body.index .prices a:nth-child(n){border:none;width:auto;padding:10px 1px;gap:3px;font-size:17px}
+html body.index .prices a:nth-child(even){border-left:1px solid #ffffff45}
+html body.index .prices a:nth-child(n+3){border-top:1px solid #ffffff45}
+html body.index .prices span{font-size:12px}
+body .hero .copy{padding:20px!important}
+body .hero .copy h1{font-size:42px!important}
+body .hero .copy p{font-size:15px!important;line-height:1.4}
+
+}
+
+@media(min-width:801px) and (max-width:1150px){html body.index .landing .toc{left:2%;gap:1vw}html body.index .landing .toc button{font-size:13px}}
