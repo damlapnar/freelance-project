@@ -37,7 +37,7 @@
 
     const base=h-parseFloat(getComputedStyle(host).bottom);
     const blocks=[];
-    const protectCopy=mobile&&!!document.querySelector('.dh-price');
+    const protectCopy=mobile&&!!document.querySelector('.dh-price,main.j');
     for(const x of document.querySelectorAll('a,button,input,textarea,select,summary,.toc,.prices,.quick-home h2,.quick-home>small,.dh-contact-row,.dh-block:not(.dh-rose) .dh-content'+(protectCopy?',main p,main h2,main h1':''))){
       const r=x.getBoundingClientRect();
       if(!r.width||!r.height||r.bottom<0||r.top>h||r.right<0||r.left>w)continue;
@@ -75,3 +75,4 @@
   document.fonts.ready.then(place);new ResizeObserver(sync).observe(document.body);
   place();
 })();
+

@@ -1,5 +1,5 @@
 const el=id=>document.getElementById(id),form=el('event-form'),story=el('story'),params=new URLSearchParams(location.search),checks=[...document.querySelectorAll('#products input')],auto={},manual=new Set(),autoProducts=new Set();
-const labels={customer:'Full name',email:'Email',phone:'Phone',event:'Occasion',date:'Event date',guests:'Guest count',budget:'Budget',theme:'Theme & colors',tiers:'Cake tiers',venue:'Venue / city',service:'Service request',allergies:'Dietary needs'};
+const labels={customer:'Full name',email:'Email',phone:'Phone',event:'Occasion',date:'Event date',guests:'Guest count',budget:'Budget',theme:'Theme & colors',tiers:'Cake size or tiers',venue:'Venue / city',service:'Service request',allergies:'Dietary needs'};
 const mode=params.get('type')==='wedding'?'wedding':(form.dataset.mode||'event');
 const configurations={
  cake:{title:'Plan your cake',occasion:'',kind:'Custom cake'},
@@ -41,7 +41,7 @@ function missing(){
 }
 function updateCakeSummary(){
  const box=el('cake-live-summary');if(!box)return;box.replaceChildren();const dl=document.createElement('dl');
- const pairs=[['Occasion',el('event').value],['Servings requested',el('guests').value],...details.filter(f=>f.type!=='hidden').map(f=>[f.dataset.title,f.value]),['Colors / theme',el('theme').value],['Reference photos',(window.getReferencePhotoNames?.()||[]).join(', ')]];
+ const pairs=[['Occasion',el('event').value],['Servings requested',el('guests').value],...details.filter(f=>f.type!=='hidden').map(f=>[f.dataset.title,f.value]),['Cake size or tiers',el('tiers')?.value],['Colors / theme',el('theme').value],['Reference photos',(window.getReferencePhotoNames?.()||[]).join(', ')]];
  for(const [name,value] of pairs){if(!value)continue;const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=name;dd.textContent=value;dl.append(dt,dd)}if(window.getSelectedCakeExtras){
  const fees=window.getSelectedCakeExtras();
  for(const [name,amount] of fees.lines){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=name+' fee';dd.textContent='$'+amount.toFixed(2);dl.append(dt,dd)}
@@ -117,3 +117,4 @@ else el('speak').onclick=()=>{
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVoice()});
 window.addEventListener('pagehide',stopVoice);renderQuestions();
+

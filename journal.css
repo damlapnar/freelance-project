@@ -1,0 +1,30 @@
+@font-face{font-family:Ed;src:url(BodoniModa_400Regular.ttf)}
+@font-face{font-family:Ed;src:url(BodoniModa_400Regular_Italic.ttf);font-style:italic}
+@font-face{font-family:DM;src:url(DMSans_400Regular.ttf)}
+body{font-family:DM,Arial,sans-serif}.logo,.j h1,.j h2,.j h3{font-family:Ed,Georgia,serif;line-height:1.1;letter-spacing:-.04em}
+.j{width:min(1160px,90%);margin:auto;padding:32px 0 88px}
+.j a{text-decoration:none}.j h1{font-size:clamp(36px,6.4vw,92px)}.j em{color:#874532}
+.mast{text-align:center;padding:6px 0 26px}
+.j small{font:600 12px/1.45 DM,sans-serif;color:#75402d;letter-spacing:1.9px;margin:0 0 12px}
+.jnav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px;border-block:1px solid #bac4b7;margin-bottom:30px}
+.jnav a,.backlink{display:inline-block;padding:13px 0}.j a:hover{text-decoration:underline}
+.jlead{display:grid;grid-template-columns:52% 48%;background:#123c32;color:#fffaf0;align-items:center}
+.j img{width:100%;display:block;object-fit:cover}.jlead img{height:420px}.jlead>div{padding:clamp(24px,4vw,60px)}
+.jlead h2{font-size:clamp(32px,3.4vw,51px)}.jlead small{color:#efd6a9}
+.j p{font-size:17px;line-height:1.6;margin:16px 0 22px}
+.jgroup{padding-top:48px}.jgroup h2{font-size:clamp(34px,4vw,49px);border-bottom:1px solid #bdc6b8;padding-bottom:14px;margin-bottom:22px}
+.jgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.jcard h3{font-size:clamp(25px,2.15vw,34px)}.jcard p{font-size:16px;margin:12px 0}
+.j article{max-width:750px;margin:auto}.j article h1{font-size:clamp(38px,5vw,66px)}
+.j article h2{font-size:clamp(29px,3vw,38px);margin-top:32px}
+.j article img{height:clamp(215px,35vw,360px);margin:28px 0}
+.j article p{max-width:64ch;font-size:18px}.j article .deck{font-size:21px;max-width:none}
+.backlink{margin-bottom:26px;border-bottom:1px solid #bdc6b8}
+.jcta{display:inline-block;background:#123c32;color:#fff;padding:15px 21px;margin:10px 0 35px}
+.jnext{display:block;border-top:1px solid #bdc6b8;padding-top:24px;font-size:20px}
+.j table{width:100%;border-collapse:collapse;text-align:center;background:#e5ecdf}
+.j td,.j th{padding:12px 6px;border-bottom:1px solid #b9c5b6}.j th{font-size:15px}
+@media(max-width:1180px){header{display:flex;justify-content:space-between}header nav{display:none}.smallnav{display:block}.drawer:not([hidden]){display:grid;grid-template-columns:1fr 1fr;padding:20px;background:#e1e8dc;gap:16px}.drawer a{display:block;padding:8px 0}}
+@media(max-width:740px){.j{padding-top:18px}.mast{padding-bottom:18px}.mast h1{font-size:10vw}.jnav{gap:0 13px;font-size:14px;margin-bottom:20px}.jlead,.jgrid{grid-template-columns:1fr}.jlead img{height:54vw}.jgrid{gap:20px}.jcard{border-bottom:1px solid #bdc6b8}.jcard h3{font-size:25px}.jcard p{font-size:16px}.jgroup{padding-top:34px}.j article .deck{font-size:19px}.j article p{font-size:17px}.jcta{max-width:84%}}
+header nav{gap:0}header nav+ .logo+nav{justify-content:flex-end}header nav a+a{margin-left:1.8vw}.jnav{gap:0;border-top:1px solid #bbc6ba;border-bottom:1px solid #bbc6ba}.jnav a{margin:0 14px}.bar span{margin:0 5px}
+@media(max-width:740px){.jnav a{margin:0 6px}.jnav{font-size:clamp(13px,3.7vw,16px)}.mast h1{font-size:9.8vw}.jlead>div{padding:20px}}
