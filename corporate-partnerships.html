@@ -58,4 +58,4 @@ form.addEventListener('submit', async event => {
   }
 });
 </script>
-<script>document.querySelectorAll('[data-repeat],[data-size]').forEach(el=>el.addEventListener('click',()=>{let f=document.querySelector('#quote form');if(el.hasAttribute('data-repeat')) f.elements.Frequency.selectedIndex=1;else{f.elements.Guests.value=el.dataset.size;let t=f.querySelector('textarea');t.value=el.dataset.box+' – '+el.dataset.size+' guests. '+t.value.replace(/^The .*? guests\. /,'')}}))</script></body></html>
+<script>document.querySelectorAll('[data-repeat],[data-size]').forEach(el=>el.addEventListener('click',()=>{let f=document.querySelector('#quote form');if(el.hasAttribute('data-repeat')) f.elements.Frequency.selectedIndex=1;else{f.elements.Guests.value=el.dataset.size;let t=f.querySelector('textarea');t.value=el.dataset.box+' – '+el.dataset.size+' guests. '+t.value.replace(/^The .*? guests\. /,'')}}))</script><script defer src="/dera-contact.js"></script></body></html>
